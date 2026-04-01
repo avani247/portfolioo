@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open \"/Users/B0295594/Library/Mobile Documents/com~apple~CloudDocs/AI/Avani Portfolio Website/face_looker/index.html\")",
+      "Skill(update-config)",
+      "Skill(update-config:*)"
+    ]
+  }
+}

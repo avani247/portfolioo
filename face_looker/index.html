@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>
+    history.scrollRestoration = 'manual';
+    // Clear any hash in the URL so the browser doesn't jump to an anchor on load
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avani Shitole — Product Manager</title>
+  <!-- Google Analytics — replace G-XXXXXXXXXX with your Measurement ID from analytics.google.com -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="shortcut icon" href="images/favicon.png">
+  <link rel="stylesheet" href="./FaceTracker.css">
+  <link rel="stylesheet" href="./portfolio.css">
+</head>
+<body>
+
+  <!-- ======================================================
+       NAV
+  ======================================================= -->
+  <nav>
+    <a class="nav-handle" href="#" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'})">avani</a>
+    <ul class="nav-links">
+      <li><a href="#about" onclick="event.preventDefault();document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</a></li>
+      <li><a href="#shipped" onclick="event.preventDefault();document.getElementById('shipped').scrollIntoView({behavior:'smooth'})">Shipped</a></li>
+      <li><a href="#writing" onclick="event.preventDefault();document.getElementById('writing').scrollIntoView({behavior:'smooth'})">Writings</a></li>
+      <li><a href="#contact" onclick="event.preventDefault();document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ======================================================
+       HERO
+  ======================================================= -->
+  <section class="hero" id="about">
+    <div class="hero-image-wrap">
+      <div class="hero-image-shadow"></div>
+      <div class="hero-face-tracker face-tracker" data-base-path="faces/" data-debug="false"></div>
+    </div>
+
+    <div class="hero-text">
+      <h1 class="hero-name">Avani Shitole</h1>
+      <p class="hero-tagline">AI &nbsp;&bull;&nbsp; Product &nbsp;&bull;&nbsp; Design &nbsp;&bull;&nbsp; Cats</p>
+      <p class="hero-intro">
+        Hi, I'm Avani. 👋🏻 I spend a lot of time thinking about why people do what they do, and how products can meet them there without getting in the way. Right now, that thinking is centered around AI. Not just what it can do, but what actually makes sense to build with it.<br>Outside of work, I'm usually experimenting with ideas, going down internet rabbit holes, or being mildly judged by my cat.
+      </p>
+      <div class="hero-buttons">
+        <a href="#shipped" class="btn btn-primary" onclick="event.preventDefault();document.getElementById('shipped').scrollIntoView({behavior:'smooth'})">&#x25B6; View Projects</a>
+        <a href="#contact" class="btn btn-outline" onclick="event.preventDefault();document.getElementById('contact').scrollIntoView({behavior:'smooth'})">&#x2709; Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================
+       SECTION 1: SHIPPED
+  ======================================================= -->
+  <section id="shipped">
+    <h2 class="section-heading">Shipped</h2>
+    <p class="section-subheading">what i've built</p>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">All</button>
+      <button class="filter-tab" data-filter="corporate">Corporate</button>
+      <button class="filter-tab" data-filter="experiments">Experiments</button>
+      <button class="filter-tab" data-filter="clients">Clients</button>
+    </div>
+
+    <p class="keyboard-hint">&#x2191;&#x2193; Use arrow keys to navigate &nbsp;&middot;&nbsp; Press Enter to select</p>
+
+    <div class="cards-grid" id="shipped-grid"></div>
+  </section>
+
+  <!-- ======================================================
+       SECTION 2: ACTIVE OBSESSIONS
+  ======================================================= -->
+  <section id="obsessions">
+    <h2 class="section-heading">Active Obsessions</h2>
+    <p class="section-subheading">what i'm into right now</p>
+
+    <div class="cards-grid" id="obsessions-grid"></div>
+  </section>
+
+  <!-- ======================================================
+       SECTION 3: WRITING
+  ======================================================= -->
+  <section id="writing">
+    <h2 class="section-heading">Thoughts &amp; Writing</h2>
+    <p class="section-subheading">my take on AI / Tech / Design</p>
+
+    <div class="writing-list" id="writing-list"></div>
+  </section>
+
+  <!-- ======================================================
+       LET'S CONNECT
+  ======================================================= -->
+  <section class="connect-section" id="contact">
+    <h2 class="section-heading">Let's Connect</h2>
+    <p class="section-subheading">interested in working together? i'd love to hear from you.</p>
+    <div class="connect-buttons">
+      <a href="mailto:avantikashitole@gmail.com" class="btn btn-primary">&#x2709; Email Me</a>
+      <a href="https://www.linkedin.com/in/avanishitole/" target="_blank" rel="noopener" class="btn btn-outline">in &nbsp;LinkedIn</a>
+      <a href="https://github.com/avani247" target="_blank" rel="noopener" class="btn btn-outline">&#x25C8; GitHub</a>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="./face-tracker.js" defer></script>
+  <script>
+    // ── Render cards from projects.json ──────────────────────────────────────
+
+    function buildCard(p, isFirst) {
+      const div = document.createElement('div');
+      const isClickable = (p.linkType === 'url' && p.url && p.url !== '#') || p.linkType === 'l2';
+      div.className = 'card' + (isFirst ? ' selected' : '') + (isClickable ? ' card-clickable' : '');
+      div.tabIndex = 0;
+      if (p.category) div.dataset.category = p.category;
+
+      // Clicking navigates for items with a link
+      div.addEventListener('click', () => {
+        if (p.linkType === 'url' && p.url && p.url !== '#') {
+          window.open(p.url, '_blank', 'noopener');
+        } else if (p.linkType === 'l2') {
+          window.location.href = 'project.html?id=' + encodeURIComponent(p.id);
+        }
+      });
+
+      const thumb = p.thumbnail
+        ? '<img class="card-thumb" src="' + esc(p.thumbnail) + '" alt="' + esc(p.title) + '">'
+        : '<div class="card-thumb" style="display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.5);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;">No Image</div>';
+
+      const arrow = isClickable
+        ? '<span class="card-arrow">&#x2192;</span>'
+        : '';
+
+      div.innerHTML =
+        thumb +
+        '<div class="card-body">' +
+          '<div class="card-title-row">' +
+            '<div class="card-title">' + esc(p.title) + '</div>' +
+            arrow +
+          '</div>' +
+          '<div class="card-desc">' + esc(p.description) + '</div>' +
+          '<div class="card-tags">' +
+            (p.tags || []).map(t => '<span class="tag">' + esc(t) + '</span>').join('') +
+          '</div>' +
+        '</div>';
+      return div;
+    }
+
+    function buildWritingCard(w) {
+      const a = document.createElement('a');
+      a.className = 'writing-card';
+      if (w.linkType === 'l2') {
+        a.href = 'project.html?id=' + encodeURIComponent(w.id) + '&section=writing';
+      } else if (w.url && w.url !== '#') {
+        a.href = w.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+      } else {
+        a.href = '#';
+      }
+      a.innerHTML =
+        '<div class="writing-card-left">' +
+          '<div class="writing-tag">' + esc(w.tags) + '</div>' +
+          '<div class="writing-title">' + esc(w.title) + '</div>' +
+          '<div class="writing-excerpt">' + esc(w.excerpt) + '</div>' +
+        '</div>' +
+        '<span class="writing-arrow">&#x2192;</span>';
+      return a;
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function initCardGrid(grid) {
+      // Click to select
+      grid.addEventListener('click', e => {
+        const card = e.target.closest('.card');
+        if (!card) return;
+        grid.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        card.focus();
+      });
+    }
+
+    // ── Data (synced from projects.json — edit that file, not here) ──────────
+    const data ={"meta":{"favicon":"images/favicon.png","siteTitle":"Avani Shitole — Product Manager"},"projects":[{"id":"genai","icon":"🤖","thumbnail":"images/thumbnails/gen-ai.png","title":"Generative AI to reduce cost to serve","description":"Gen AI native products: a conversational chatbot to assist B2C app users and a speech analysis platform that transcribes and scores customer calls — reducing cost to serve at scale","category":"corporate","tags":["Gen AI","Product"],"linkType":"l2","url":"","l2":{"coverImage":"images/covers/cost-to-serve.png","blocks":[{"type":"heading","text":"Why Gen AI, and Why Now — Lessons from Building at Telecom Scale"},{"type":"text","text":"Telecom is not a forgiving environment to build AI products in. The margin for error is thin, the scale is brutal, and the customer on the other end has zero patience for a system that doesn't understand them.\n\nWhen AI-powered conversations on a major Indian telecom's chatbot improved CSAT from 33% to 60%, it wasn't because someone plugged in a large language model and hoped for the best. It was the result of deliberate architectural decisions made under real constraints — cost, latency, data sovereignty, and regulatory compliance."},{"type":"heading","text":"The real constraint: unit economics"},{"type":"text","text":"At small scale, model choice is a capability decision. At large scale, it becomes a cost decision.\n\nA ₹0.50 increase per interaction sounds trivial — until it runs across hundreds of thousands of daily interactions. The system that reduces cost to serve can quickly become a cost centre.\n\nThe question was never 'should we use Gen AI?' It was 'where does Gen AI's cost and capability profile justify itself against what we already have?'"},{"type":"heading","text":"Why traditional NLP hits a ceiling at scale"},{"type":"text","text":"Rule-based systems and supervised ML had been running telecom customer operations for years — and doing it reasonably well. Intent classification, entity extraction, scripted dialogue flows. Predictable, auditable, cheap to run.\n\nThe ceiling appears when customer language gets messy. A customer asking about a failed payment who also mentions a network issue and then asks about a plan upgrade is expressing three overlapping intents in one breath. Traditional systems route to the highest-confidence intent and discard the rest. The customer feels unheard. The interaction technically succeeds but the experience fails."},{"type":"heading","text":"Three constraints that shape every decision"},{"type":"bullets","items":["Cost per inference compounds brutally. Frontier LLMs are priced per token. At consumer scale that's fine. At telecom scale, the economics break fast. This is why large enterprises don't simply plug into paid LLM APIs at scale — unless they've negotiated an enterprise partnership with volume pricing and data privacy guarantees built in.","Data cannot leave the country. TRAI regulations mean customer conversation data should be processed and should stay within the country. Back in 2023, not many proprietary LLM companies could offer data localisation. Open-weight models deployed on domestic infrastructure solve this through architecture.","General models don't speak telecom. A model trained on internet text doesn't know that 'my net is not working' and 'I am experiencing a connectivity disruption' are the same query. Domain adaptation — fine-tuning on call transcripts, prompt engineering against real support patterns — is the unglamorous work that makes or breaks the entire suite of products."]},{"type":"heading","text":"What the evolution actually looks like"},{"type":"text","text":"Most companies falter not on whether to adopt Gen AI, but on where to place it. And the answer keeps moving. What started as smarter chatbots is now headed somewhere more fundamental — systems that don't just respond to customers but reason, plan, and act on their behalf.\n\nThe real shift is a world where a customer does not need to place a complaint at all. A failed payment gets detected, investigated, and refunded before the customer notices. A network issue gets flagged, diagnosed, and resolved before anyone picks up the phone.\n\nThe placement question in 2026 isn't 'where does Gen AI fit in our workflow.' It's 'which workflows still need a human at all.'"}]}},{"id":"grow-my-plant","icon":"🤖","thumbnail":"images/thumbnails/grow-my-plant.png","title":"Grow My Plant: Focus App","description":"A Pomodoro + ambient sound web app built in React Native. Work in silence, or don't.","category":"experiments","tags":["Vibe coding","Productivity","Google AI Studio","Codex"],"linkType":"url","url":"https://avani247.github.io/grow-my-plant-focus-timer/","l2":{"coverImage":"","blocks":[]}},{"id":"retention","icon":"🦊","thumbnail":"images/thumbnails/retention.png","title":"How to make a customer stay?","description":"Not discounts. At Foxy, I shipped a loyalty engine, habit-forming routines, and a delight layer that turned one-time buyers into regulars.","category":"corporate","tags":["Retention","Startup"],"linkType":"l2","url":"","l2":{"coverImage":"images/covers/customer-delight-cover.png","blocks":[{"type":"heading","text":"How to make customers stay?"},{"type":"text","text":"At Foxy, we weren't operating in a forgiving market. Beauty e-commerce is price-sensitive, highly competitive, and has almost zero switching cost. If a user wanted to leave, they could — in seconds.\n\nSo the question wasn't: 'How do we get users?' It was: 'Why would they come back tomorrow?'\n\nOver time, we realized retention isn't one thing. It's a system built on three layers."},{"type":"heading","text":"1. Delight — Give them a reason to care"},{"type":"text","text":"Experiences > Transactions. (Every. Single. Time.)\n\nGoing back to first principles on WHY a user purchases products: they are trying to solve problems. Acne. Pigmentation. Hair fall. And they are going elsewhere — Reddit, Quora, WhatsApp groups — for answers.\n\nSo we built Routines. Expert-led skincare journeys, 7-day challenges, community interactions, AMAs, and personalized product stacks — all inside the app.\n\nThis changed the nature of the platform. From → 'Buy a product'. To → 'Follow a journey.'\n\nJourneys create emotional investment. And emotional investment creates return visits that no push notification can manufacture."},{"type":"heading","text":"2. Knowledge & Community — Make them feel smarter, and less alone"},{"type":"text","text":"People don't just want outcomes. They want confidence in their decisions. Confidence comes from knowledge, validation, and shared experience.\n\nWe leaned into this by blending expert authority with peer participation. Users could learn from routines, interact in communities, and see others navigating the same skincare problems they were.\n\nThis reduced one of the biggest silent drop-offs in beauty: decision anxiety. When a user feels 'I know what I'm doing' and 'Others like me are doing this too' — they stay longer, engage deeper, and trust more. This is where retention compounds."},{"type":"heading","text":"3. Access — Give them a reason not to leave"},{"type":"text","text":"Even with delight and community, users will leave if switching is easy and incentives are elsewhere. So the third layer is straightforward: make staying more valuable than leaving.\n\nWe approached this two ways.\n\nFoxy Edge (Loyalty): Instead of a generic points system, we focused on behavior → reward loops. Users unlocked better pricing, exclusive access, free shipping, early drops, and bundled experiences — structured across trial, invite, and paid tiers.\n\nGroup Buying (Social Lock-in): We noticed users were already sharing deals organically during sales. So we turned that into a system. Invite friends → unlock better prices. Group participation → deeper discounts. Magic links → frictionless sharing beyond phonebook limitations.\n\nThis did two things simultaneously: reduced CAC, and increased switching cost. Your value on the platform now depended on others joining — which means leaving had a social cost too."},{"type":"heading","text":"4. Context — Handle the hard moments right"},{"type":"text","text":"Some of the most important retention decisions happen when things go wrong — a delay, a missing update, a frustrated customer reaching out.\n\nInstead of waiting for the customer to reach out, we built a proactive communication system: automated alerts when delays were detected, recovery offers sent before the customer had to ask, and feedback loops that closed the loop after a bad experience.\n\nThe communication happened first. The resolution came before the complaint. Support queries dropped. Ratings improved. But more importantly, customers who saw the platform communicate proactively — before they had to chase — trusted it more. That trust is a retention asset no loyalty program can replicate."},{"type":"heading","text":"Retention is a System, Not a Feature"},{"type":"bullets","items":["Routines = engagement feature","Loyalty = retention feature","Referrals = growth feature","Proactive CX = ops feature"]},{"type":"text","text":"But in reality, they worked because they reinforced each other. Delight pulled users in. Knowledge and community made them stay longer. Access made leaving costly. Context earned trust when it mattered most.\n\nThat's the system."}]}},{"id":"games","icon":"🐱","thumbnail":"images/thumbnails/labubu.png","title":"Labubu Gem Frenzy","description":"A browser-based arcade game built for fun and to see how fast I could ship something playable.","category":"experiments","tags":["AI","Arcade","Game"],"linkType":"url","url":"https://avani247.github.io/labubu-gem-frenzy/","l2":{"coverImage":"","blocks":[]}},{"id":"resume","icon":"📊","thumbnail":"images/thumbnails/video-resume.png","title":"Video Resume","description":"Built a video-first résumé using Nano Banana, Kling 1.0 - because a PDF felt too quiet.","category":"experiments","tags":["AI Video","Creative"],"linkType":"url","url":"https://www.linkedin.com/feed/update/urn:li:activity:7371069445982760960/","l2":{"coverImage":"","blocks":[]}},{"id":"branding","icon":"📊","thumbnail":"images/thumbnails/branding.png","title":"Visual strategy","description":"Enhance brand identify, visual strategy with creative logos, marketing assets, brand guidelines.","category":"clients","tags":["branding","UI","UX"],"linkType":"l2","url":"","l2":{"coverImage":"images/covers/branding.png","blocks":[{"type":"heading","text":"Heritage Satikva Resorts"},{"type":"text","text":"Heritage Satikva is a resort chain nestled near Manali. They wanted a well-defined visual strategy for this resort which involved - building their logo and brand book that would eventually shape the personality of the resort.The envisioned logo was expected to radiate local heritage and establish a profound connection with nature."},{"type":"pdf","src":"files/Satikva.pdf","label":"Satikva Visual Proposal | Logo | Branding"},{"type":"heading","text":"Whisk Bakery"},{"type":"text","text":"I got this project from a friend's sister who was all set to open her bakery in a beautiful place near Bandra, Mumbai. I loved doing this project because there was no brief.  She wanted me to surprise her with my imagination, and so I did."},{"type":"pdf","src":"files/Whisk-1.pdf","label":"Design 1: Passion. Warmth. Love."},{"type":"pdf","src":"files/Whisk-2.pdf","label":"Design 2: Dedication. Expertise. Passion."},{"type":"heading","text":"La Montessori Schools, Manali"},{"type":"text","text":"LMS is a chain of schools established in Himachal Pradesh, India. The brief was simple: In line with changing times, they aimed to have their logo mirror this evolution, with a focus on placing students at the heart of their philosophy."},{"type":"pdf","src":"files/LMS-Brandbook.pdf","label":"LMS | Logo | Branding"},{"type":"heading","text":"BTS (Behind the scenes) : The process"},{"type":"image-slider","images":["images/carousels/carousel-1.png","images/carousels/carousel-2.png","images/carousels/carousel-3.png","images/carousels/carousel-4.png","images/carousels/carousel-5.png","images/carousels/carousel-6.png"]}]}},{"id":"Agents","icon":"📊","thumbnail":"images/thumbnails/gpt-agent.png","title":"Co-pilot Agents","description":"PRD Copilot, AI to human text convertor - agents that help you in your day-to-day life.","category":"experiments","tags":["GPT","Agent"],"linkType":"l2","url":"","l2":{"coverImage":"images/covers/agents.png","blocks":[{"type":"heading","text":"PRD Co-pilot"},{"type":"text","text":"If you know the solution before you define the problem, you aren't writing a PRD. You're writing a story. So I built my personal PRD Copilot.\n It’s not just a template filler. It acts as both a critic for your drafts and a brainstorming partner that forces you to think problem-first and build from scratch. It works in 3 modes -\n\n"},{"type":"bullets","items":["1. 𝗕𝘂𝗶𝗹𝗱 𝗳𝗿𝗼𝗺 𝘀𝗰𝗿𝗮𝘁𝗰𝗵: Start with a raw idea. It asks the clarifying questions you 𝘴𝘩𝘰𝘶𝘭𝘥 be asking yourself, nudging you to validate the 'why' before the 'what'.","2. 𝗦𝘁𝗿𝗲𝘀𝘀-𝘁𝗲𝘀𝘁 𝗲𝘅𝗶𝘀𝘁𝗶𝗻𝗴 𝗱𝗼𝗰𝘀: Drop in a half-baked doc, brain dump, or 'final' PRD. It critiques it through multiple lenses: Is the problem actually clear? Would engineering & design buy into this? Are you solving a user need, or just shipping activity?","3. 𝗣𝗿𝗼𝗯𝗹𝗲𝗺-𝗦𝘁𝗮𝘁𝗲𝗺𝗲𝗻𝘁 𝗠𝗼𝗱𝗲: Throw in a vague, uncomfortable problem. It helps you shape a feature idea grounded in that problem - stripping away your solution bias."]},{"type":"heading","text":"Why I built this 👇"},{"type":"text","text":"Because I wanted someone who would pressure-test my thinking and help me drive clarity - ensuring my features don't fail in execution. If you’re a PM who wants lesser fluff and more conviction in your PRDs - give it a try."},{"type":"linkedin","url":"https://chatgpt.com/g/g-695fdfa1ff58819181ae328ba791fb76-product-requirement-document-prd-copilot","title":"PRD Copilot — Try it on ChatGPT","excerpt":"Start with a raw idea or stress-test an existing doc. Problem-first, conviction-led PRDs.","thumbnail":""},{"type":"heading","text":"\n\nDe-AI | AI TextHumanizer"},{"type":"text","text":"How the tables have turned. In just two years, we've gone from using AI to improve content to trying to hide the over-AI-fication of it. So, here’s a request to all of you reading this - Just drop your AI slop into the customGPT I built, and it will humanize the content for you 🙂"},{"type":"heading","text":"The 'Is this AI?' Checklist:"},{"type":"bullets","items":["The random em dash to complete a sentence—like this","The 'It's not just X, it's Y' parallel structure, used repeatedly","Arbitrary 'Groups of 3' or 'Top 5' lists for everything","Lists where... every... single... bullet... starts with an emoji 🤖","An overabundance of filler words: innovative, elevate, delve, robust","Meaningless, empty sentences that add length but not value","Analogies and similes that 𝘢𝘭𝘮𝘰𝘴𝘵 make sense... but don't"]},{"type":"linkedin","url":"https://chatgpt.com/g/g-6951fea9ae6c8191a218616fc6afa5c9-de-ai-ai-text-humanizer","title":"De-AI Text Humanizer — Try it on ChatGPT","excerpt":"Drop your AI slop in. Get human writing out. Removes the em dashes, the parallel structures, the robotic filler.","thumbnail":""}]}}],"obsessions":[{"id":"roles-rewritten","icon":"🧠","thumbnail":"images/thumbnails/web.png","title":"Roles Rewritten with AI: 2026","description":"Exploring how core roles are being unbundled, automated, or entirely redefined by Gen AI. Not as a trend, but as a shift in what actually creates leverage. You can read all my articles on Linkedin.","tags":["AI","Product"],"linkType":"url","url":"https://www.linkedin.com/in/avanishitole/"},{"id":"decision-engine","icon":"✏️","thumbnail":"images/thumbnails/decision-engine.png","title":"Personal Decision Engine","description":"A system that automates day-to-day recurring, low-stakes decisions like ordering grocery, automated messages on birthdays/anniversaries, scraping the web for best AI-content.","tags":["Agentic AI","Multi-agentic systems","Assistant"],"linkType":"","url":""},{"id":"fluent","icon":"🌐","thumbnail":"images/thumbnails/fluent.png","title":"Fluent: Real-time feedback engine","description":"Analyzes live speech to guide, prompt, and evaluate delivery in real time. Simulates a coaching loop — topic → conversation → feedback — without human intervention.","tags":["Web","Experiment"],"linkType":"url","url":"https://ai.studio/apps/drive/10xFUS23IJjZ5GvrGaimCGh6YQeYSe350?fullscreenApplet=true"}],"writing":[{"id":"prompt-tax","tags":"Prompting · Vibe-coding","title":"The hidden prompt tax","excerpt":"Exploring how the product manager role evolves as AI tools take over the documentation layer.","url":"","linkType":"l2","l2":{"blocks":[{"type":"text","text":"Everytime you use an LLM for extended work - research, building applications, automations - there's a cost that builds up. I've started calling it -"},{"type":"heading","text":"The prompt tax"},{"type":"text","text":"It has 2 parts-"},{"type":"heading","text":"Rework"},{"type":"text","text":"In Stack Overflow's survey of over 90,000 developers, 66% said the most common frustration with AI assistants is code that is 'almost right, but not quite', and 45% reported that debugging AI-generated code takes more time than it should.\n\nThis maps to something I experienced while building a browser game a few months ago. The AI scaffolded the entire structure — game loop, logic, rendering — in under an hour. I felt like I was flying. Then I hit a subtle rendering bug. Something slightly off that I couldn't cleanly articulate. Three hours later I was still in it, debugging code I hadn't written and didn't fully own mentally. The last 10% cost more than the first 90%.\nThe 2nd problem is even worse. It's called-"},{"type":"heading","text":"Context Rot"},{"type":"text","text":"and it means the longer your session goes, the dumber your AI gets.\n Context rot is the measurable degradation in LLM output quality that happens as input context grows longer. Chroma's 2025 research tested 18 frontier models and found that every single one gets worse as input length increases. Not some. Not most. All of them.\n\n The critical detail: a 1M-token window still rots at 50K tokens. A larger context window just gives you more room to fill with irrelevant tokens.\n The NoLiMa benchmark showed that at 32K tokens, 11 out of 12 tested models dropped below 50% of their performance in short contexts.\n\nhink about what that means in practice. You start a session — the AI is sharp. Forty minutes in, you've gone back and forth, pasted context, debugged a few things and bamm! the LLM is repeating itself, giving sub-par solutions and what not. \n\nResearch has found that the U-shaped attention pattern — where the model favors tokens at the beginning and end — only persists when the context is less than 50% full. Beyond that, the model shifts to favoring recent tokens over earlier ones, systematically."},{"type":"images","srcs":"images/screenshots/attention-pattern.png"},{"type":"heading","text":"Why this compounds"},{"type":"text","text":"These two costs don’t just coexist. They feed each other. \n\n You hit a rough patch → you re-prompt → you add more context.\n\n More context → lower quality → worse outputs.\n\n Worse outputs → more iterations. \n\n You’re stuck in a loop, and there’s no clear signal that the system is degrading."},{"type":"heading","text":"What actually works"},{"type":"heading","text":"Compress aggressively"},{"type":"text","text":"Most chat interfaces now let you summarise or compact a conversation mid-session — collapsing the accumulated back-and-forth into a tight, high-signal summary before continuing. This isn't the same as starting fresh. It preserves the useful decisions while stripping the noise that's actively degrading performance. The habit to build: whenever a session starts feeling sluggish or the outputs start getting vague, stop and compress before your next prompt, not after ten more failed iterations."},{"type":"heading","text":"Multi-agent architecture"},{"type":"text","text":"Instead of one AI instance carrying an entire task from brief to output — accumulating context the whole way — you break the work across specialised agents, each with a clean, scoped context window. One agent for research, one for drafting, one for critique. Each starts fresh. Each stays sharp for its specific job. For coding agents in particular, context rot is the primary failure mode — not model capability, not reasoning ability.\n\n\n The tool isn't the problem. Running a single bloated context thread from start to finish is. Bigger context windows didn't solve this — they just made the decay slower and harder to notice. The teams getting real leverage from AI aren't prompting harder. They're treating context like a resource to be managed, not a bin to be filled."}]}},{"id":"linkedin","tags":"AI · Tech · Projects","title":"Check out my Linkedin","excerpt":"I am more active on Linkedin. I keep sharing my thoughts, opinions, and small projects with the world. Let's connect!","url":"https://www.linkedin.com/in/avanishitole/"}]};
+    (function() {
+        // Shipped
+        const shippedGrid = document.getElementById('shipped-grid');
+        (data.projects || []).forEach((p, i) => shippedGrid.appendChild(buildCard(p, i === 0)));
+        initCardGrid(shippedGrid);
+
+        // Obsessions
+        const obsGrid = document.getElementById('obsessions-grid');
+        (data.obsessions || []).forEach((p, i) => obsGrid.appendChild(buildCard(p, i === 0)));
+        initCardGrid(obsGrid);
+
+        // Writing
+        const writingList = document.getElementById('writing-list');
+        (data.writing || []).forEach(w => writingList.appendChild(buildWritingCard(w)));
+
+        // Auto-focus first card in shipped grid
+        const firstCard = shippedGrid.querySelector('.card');
+        if (firstCard) firstCard.focus();
+
+        // Filter tabs
+        const tabs = document.querySelectorAll('.filter-tab');
+        tabs.forEach(tab => {
+          tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const filter = tab.dataset.filter;
+            shippedGrid.querySelectorAll('.card').forEach(card => {
+              card.style.display =
+                filter === 'all' || card.dataset.category === filter ? '' : 'none';
+            });
+          });
+        });
+    })();
+
+    // ── Keyboard navigation ───────────────────────────────────────────────────
+    document.addEventListener('keydown', e => {
+      const card = document.activeElement;
+      if (!card || !card.classList.contains('card')) return;
+      const grid = card.closest('.cards-grid');
+      if (!grid) return;
+
+      const visible = [...grid.querySelectorAll('.card')].filter(
+        c => c.offsetParent !== null
+      );
+      const cols = 2;
+      const idx = visible.indexOf(card);
+      if (idx === -1) return;
+
+      if (e.key === 'Enter') {
+        grid.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        card.click();
+        return;
+      }
+
+      let next = -1;
+      if (e.key === 'ArrowDown')  next = idx + cols;
+      if (e.key === 'ArrowUp')    next = idx - cols;
+      if (e.key === 'ArrowRight') next = idx + 1;
+      if (e.key === 'ArrowLeft')  next = idx - 1;
+
+      if (next >= 0 && next < visible.length) {
+        e.preventDefault();
+        visible[next].focus();
+      }
+    });
+  </script>
+
+</body>
+</html>

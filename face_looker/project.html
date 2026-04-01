@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project — Avani Shitole</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="shortcut icon" href="images/favicon.png">
+  <link rel="stylesheet" href="./portfolio.css">
+  <style>
+    /* ── L2 page overrides ── */
+    .l2-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      border: 2px solid var(--black);
+      padding: 8px 16px;
+      box-shadow: 2px 2px 0 var(--black);
+      margin-bottom: 40px;
+    }
+    .l2-back:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--black); }
+
+    .l2-header { margin-bottom: 48px; }
+
+    .l2-icon {
+      width: 80px;
+      height: 80px;
+      border: 2px solid var(--blue);
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 24px;
+    }
+
+    .l2-title {
+      font-family: var(--font-mono);
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-shadow: 2px 2px 0 var(--blue), 4px 4px 0 var(--black);
+      margin-bottom: 12px;
+    }
+
+    .l2-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+
+    .l2-cover {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border: 2px solid var(--black);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 48px;
+      display: block;
+    }
+    .l2-cover-placeholder {
+      width: 100%;
+      height: 240px;
+      background: var(--blue);
+      border: 2px solid var(--black);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .l2-body { display: flex; flex-direction: column; gap: 40px; }
+
+    .l2-section-label {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+
+    .l2-text {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .l2-impact-box {
+      border: 2px solid var(--black);
+      box-shadow: var(--shadow);
+      padding: 20px 24px;
+      background: var(--card-bg);
+    }
+
+    .l2-screenshots {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .l2-screenshots img {
+      width: 100%;
+      border: 2px solid var(--black);
+      box-shadow: var(--shadow);
+      display: block;
+    }
+
+    .l2-empty {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.6;
+    }
+
+    /* Bullets */
+    .l2-bullets {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .l2-bullets li {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* Link preview card (replaces old linkedin card) */
+    .l2-link-preview-wrap {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    /* The floating hover preview panel */
+    .l2-link-peek {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) rotateY(-15deg) scale(0.92);
+      transform-origin: center bottom;
+      width: 320px;
+      background: var(--card-bg);
+      border: 2px solid var(--black);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      perspective: 800px;
+    }
+    .l2-link-preview-wrap:hover .l2-link-peek,
+    .l2-link-preview-wrap:focus-within .l2-link-peek {
+      opacity: 1;
+      transform: translateX(-50%) rotateY(0deg) scale(1);
+      pointer-events: auto;
+    }
+    .l2-link-peek-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 2px solid var(--black);
+      background: var(--blue);
+    }
+    .l2-link-peek-body {
+      padding: 12px 14px;
+    }
+    .l2-link-peek-source {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .l2-link-peek-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .l2-link-peek-url {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* The main clickable card row */
+    .l2-linkedin-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 2px solid var(--black);
+      box-shadow: var(--shadow);
+      background: var(--card-bg);
+      padding: 16px 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.1s, box-shadow 0.1s;
+      width: 100%;
+    }
+    .l2-linkedin-card:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow-lg); }
+    .l2-linkedin-body { flex: 1; min-width: 0; }
+    .l2-linkedin-source { font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
+    .l2-linkedin-title { font-family: var(--font-mono); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text); margin-bottom: 4px; }
+    .l2-linkedin-excerpt { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.6; }
+    .l2-linkedin-cta {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .l2-linkedin-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--blue);
+      color: #fff;
+      border: 2px solid var(--black);
+      box-shadow: 2px 2px 0 var(--black);
+      white-space: nowrap;
+    }
+    .l2-linkedin-hint {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    /* PDF embed */
+    .l2-pdf-wrap { display: flex; flex-direction: column; gap: 12px; }
+    .l2-pdf-embed {
+      width: 100%;
+      height: 600px;
+      border: 2px solid var(--black);
+      box-shadow: var(--shadow);
+      display: block;
+    }
+
+    /* Image auto-slider */
+    .l2-slider-wrap {
+      width: 100%;
+      overflow: hidden;
+      mask: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+      -webkit-mask: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+    }
+    @keyframes l2-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .l2-slider-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      animation: l2-scroll 24s linear infinite;
+    }
+    .l2-slider-track:hover { animation-play-state: paused; }
+    .l2-slider-item {
+      flex-shrink: 0;
+      width: 240px;
+      height: 180px;
+      overflow: hidden;
+      border: 2px solid var(--black);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .l2-slider-item:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow-lg); }
+    .l2-slider-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .l2-screenshots { grid-template-columns: 1fr; }
+      .l2-pdf-embed { height: 400px; }
+      .l2-slider-item { width: 160px; height: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-handle" href="index.html">avani shitole</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#shipped">Shipped</a></li>
+      <li><a href="index.html#writing">Writing</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section style="padding-top: 120px;" id="l2-content">
+    <a class="l2-back" href="index.html">&#x2190; Back</a>
+    <div id="l2-inner">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <script>
+    function esc(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function renderBlock(b) {
+      switch (b.type) {
+        case 'heading':
+          return '<div class="l2-section-label">' + esc(b.text) + '</div>';
+
+        case 'text':
+          return '<p class="l2-text">' + esc(b.text) + '</p>';
+
+        case 'bullets':
+          return '<ul class="l2-bullets">' +
+            (b.items || []).map(function(i) { return '<li class="l2-text">' + esc(i) + '</li>'; }).join('') +
+            '</ul>';
+
+        case 'images': {
+          // srcs can be a string or an array
+          var srcs = Array.isArray(b.srcs) ? b.srcs : (b.srcs ? [b.srcs] : []);
+          return '<div class="l2-screenshots">' +
+            srcs.map(function(s) { return '<img src="' + esc(s) + '" alt="screenshot">'; }).join('') +
+            '</div>';
+        }
+
+        case 'linkedin': {
+          // Derive a display domain label from the URL
+          var displaySrc = 'Link';
+          try {
+            var hostname = new URL(b.url).hostname.replace('www.','');
+            if (hostname.includes('chatgpt.com')) displaySrc = 'ChatGPT';
+            else if (hostname.includes('linkedin.com')) displaySrc = 'LinkedIn';
+            else if (hostname.includes('github.com')) displaySrc = 'GitHub';
+            else displaySrc = hostname;
+          } catch(e) {}
+
+          // Microlink screenshot API for hover preview (same service used by 21st.dev HoverPeek)
+          var previewSrc = 'https://api.microlink.io/?url=' + encodeURIComponent(b.url) +
+            '&screenshot=true&meta=false&embed=screenshot.url' +
+            '&viewport.isMobile=true&viewport.deviceScaleFactor=1' +
+            '&viewport.width=640&viewport.height=400';
+
+          var peekPanel =
+            '<div class="l2-link-peek">' +
+              '<img class="l2-link-peek-img" src="' + previewSrc + '" alt="Preview" ' +
+                'onerror="this.style.display=\'none\'">' +
+              '<div class="l2-link-peek-body">' +
+                '<div class="l2-link-peek-source">' + esc(displaySrc) + '</div>' +
+                '<div class="l2-link-peek-title">' + esc(b.title || b.url) + '</div>' +
+                '<div class="l2-link-peek-url">' + esc(b.url) + '</div>' +
+              '</div>' +
+            '</div>';
+
+          return '<div class="l2-link-preview-wrap">' +
+            peekPanel +
+            '<a class="l2-linkedin-card" href="' + esc(b.url) + '" target="_blank" rel="noopener">' +
+              '<div class="l2-linkedin-body">' +
+                '<div class="l2-linkedin-source">' + esc(displaySrc) + '</div>' +
+                '<div class="l2-linkedin-title">' + esc(b.title || b.url) + '</div>' +
+                (b.excerpt ? '<div class="l2-linkedin-excerpt">' + esc(b.excerpt) + '</div>' : '') +
+              '</div>' +
+              '<div class="l2-linkedin-cta">' +
+                '<span class="l2-linkedin-cta-btn">Try it &#x2192;</span>' +
+                '<span class="l2-linkedin-hint">Hover to preview</span>' +
+              '</div>' +
+            '</a>' +
+          '</div>';
+        }
+
+        case 'pdf':
+          return '<div class="l2-pdf-wrap">' +
+            '<div class="l2-section-label">' + esc(b.label || 'Document') + '</div>' +
+            '<embed class="l2-pdf-embed" src="' + esc(b.src) + '" type="application/pdf">' +
+            '</div>';
+
+        case 'image-slider': {
+          var imgs = (b.images || []);
+          var doubled = imgs.concat(imgs);
+          var items = doubled.map(function(src) {
+            return '<div class="l2-slider-item"><img src="' + esc(src) + '" alt="" loading="lazy"></div>';
+          }).join('');
+          return '<div class="l2-slider-wrap"><div class="l2-slider-track">' + items + '</div></div>';
+        }
+
+        default:
+          return '';
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const section = params.get('section'); // 'writing' for writing L2 pages
+
+    const data ={"meta":{"favicon":"images/favicon.png","siteTitle":"Avani Shitole — Product Manager"},"projects":[{"id":"genai","icon":"🤖","thumbnail":"images/thumbnails/gen-ai.png","title":"Generative AI to reduce cost to serve","description":"Gen AI native products: a conversational chatbot to assist B2C app users and a speech analysis platform that transcribes and scores customer calls — reducing cost to serve at scale","category":"corporate","tags":["Gen AI","Product"],"linkType":"l2","url":"","l2":{"coverImage":"images/covers/cost-to-serve.png","blocks":[{"type":"heading","text":"Why Gen AI, and Why Now — Lessons from Building at Telecom Scale"},{"type":"text","text":"Telecom is not a forgiving environment to build AI products in. The margin for error is thin, the scale is brutal, and the customer on the other end has zero patience for a system that doesn't understand them.\n\nWhen AI-powered conversations on a major Indian telecom's chatbot improved CSAT from 33% to 60%, it wasn't because someone plugged in a large language model and hoped for the best. It was the result of deliberate architectural decisions made under real constraints — cost, latency, data sovereignty, and regulatory compliance."},{"type":"heading","text":"The real constraint: unit economics"},{"type":"text","text":"At small scale, model choice is a capability decision. At large scale, it becomes a cost decision.\n\nA ₹0.50 increase per interaction sounds trivial — until it runs across hundreds of thousands of daily interactions. The system that reduces cost to serve can quickly become a cost centre.\n\nThe question was never 'should we use Gen AI?' It was 'where does Gen AI's cost and capability profile justify itself against what we already have?'"},{"type":"heading","text":"Why traditional NLP hits a ceiling at scale"},{"type":"text","text":"Rule-based systems and supervised ML had been running telecom customer operations for years — and doing it reasonably well. Intent classification, entity extraction, scripted dialogue flows. Predictable, auditable, cheap to run.\n\nThe ceiling appears when customer language gets messy. A customer asking about a failed payment who also mentions a network issue and then asks about a plan upgrade is expressing three overlapping intents in one breath. Traditional systems route to the highest-confidence intent and discard the rest. The customer feels unheard. The interaction technically succeeds but the experience fails."},{"type":"heading","text":"Three constraints that shape every decision"},{"type":"bullets","items":["Cost per inference compounds brutally. Frontier LLMs are priced per token. At consumer scale that's fine. At telecom scale, the economics break fast. This is why large enterprises don't simply plug into paid LLM APIs at scale — unless they've negotiated an enterprise partnership with volume pricing and data privacy guarantees built in.","Data cannot leave the country. TRAI regulations mean customer conversation data should be processed and should stay within the country. Back in 2023, not many proprietary LLM companies could offer data localisation. Open-weight models deployed on domestic infrastructure solve this through architecture.","General models don't speak telecom. A model trained on internet text doesn't know that 'my net is not working' and 'I am experiencing a connectivity disruption' are the same query. Domain adaptation — fine-tuning on call transcripts, prompt engineering against real support patterns — is the unglamorous work that makes or breaks the entire suite of products."]},{"type":"heading","text":"What the evolution actually looks like"},{"type":"text","text":"Most companies falter not on whether to adopt Gen AI, but on where to place it. And the answer keeps moving. What started as smarter chatbots is now headed somewhere more fundamental — systems that don't just respond to customers but reason, plan, and act on their behalf.\n\nThe real shift is a world where a customer does not need to place a complaint at all. A failed payment gets detected, investigated, and refunded before the customer notices. A network issue gets flagged, diagnosed, and resolved before anyone picks up the phone.\n\nThe placement question in 2026 isn't 'where does Gen AI fit in our workflow.' It's 'which workflows still need a human at all.'"}]}},{"id":"grow-my-plant","icon":"🤖","thumbnail":"images/thumbnails/grow-my-plant.png","title":"Grow My Plant: Focus App","description":"A Pomodoro + ambient sound web app built in React Native. Work in silence, or don't.","category":"experiments","tags":["Vibe coding","Productivity","Google AI Studio","Codex"],"linkType":"url","url":"https://avani247.github.io/grow-my-plant-focus-timer/","l2":{"coverImage":"","blocks":[]}},{"id":"retention","icon":"🦊","thumbnail":"images/thumbnails/retention.png","title":"How to make a customer stay?","description":"Not discounts. At Foxy, I shipped a loyalty engine, habit-forming routines, and a delight layer that turned one-time buyers into regulars.","category":"corporate","tags":["Retention","Startup"],"linkType":"l2","url":"","l2":{"coverImage":"images/covers/customer-delight-cover.png","blocks":[{"type":"heading","text":"How to make customers stay?"},{"type":"text","text":"At Foxy, we weren't operating in a forgiving market. Beauty e-commerce is price-sensitive, highly competitive, and has almost zero switching cost. If a user wanted to leave, they could — in seconds.\n\nSo the question wasn't: 'How do we get users?' It was: 'Why would they come back tomorrow?'\n\nOver time, we realized retention isn't one thing. It's a system built on three layers."},{"type":"heading","text":"1. Delight — Give them a reason to care"},{"type":"text","text":"Experiences > Transactions. (Every. Single. Time.)\n\nGoing back to first principles on WHY a user purchases products: they are trying to solve problems. Acne. Pigmentation. Hair fall. And they are going elsewhere — Reddit, Quora, WhatsApp groups — for answers.\n\nSo we built Routines. Expert-led skincare journeys, 7-day challenges, community interactions, AMAs, and personalized product stacks — all inside the app.\n\nThis changed the nature of the platform. From → 'Buy a product'. To → 'Follow a journey.'\n\nJourneys create emotional investment. And emotional investment creates return visits that no push notification can manufacture."},{"type":"heading","text":"2. Knowledge & Community — Make them feel smarter, and less alone"},{"type":"text","text":"People don't just want outcomes. They want confidence in their decisions. Confidence comes from knowledge, validation, and shared experience.\n\nWe leaned into this by blending expert authority with peer participation. Users could learn from routines, interact in communities, and see others navigating the same skincare problems they were.\n\nThis reduced one of the biggest silent drop-offs in beauty: decision anxiety. When a user feels 'I know what I'm doing' and 'Others like me are doing this too' — they stay longer, engage deeper, and trust more. This is where retention compounds."},{"type":"heading","text":"3. Access — Give them a reason not to leave"},{"type":"text","text":"Even with delight and community, users will leave if switching is easy and incentives are elsewhere. So the third layer is straightforward: make staying more valuable than leaving.\n\nWe approached this two ways.\n\nFoxy Edge (Loyalty): Instead of a generic points system, we focused on behavior → reward loops. Users unlocked better pricing, exclusive access, free shipping, early drops, and bundled experiences — structured across trial, invite, and paid tiers.\n\nGroup Buying (Social Lock-in): We noticed users were already sharing deals organically during sales. So we turned that into a system. Invite friends → unlock better prices. Group participation → deeper discounts. Magic links → frictionless sharing beyond phonebook limitations.\n\nThis did two things simultaneously: reduced CAC, and increased switching cost. Your value on the platform now depended on others joining — which means leaving had a social cost too."},{"type":"heading","text":"4. Context — Handle the hard moments right"},{"type":"text","text":"Some of the most important retention decisions happen when things go wrong — a delay, a missing update, a frustrated customer reaching out.\n\nInstead of waiting for the customer to reach out, we built a proactive communication system: automated alerts when delays were detected, recovery offers sent before the customer had to ask, and feedback loops that closed the loop after a bad experience.\n\nThe communication happened first. The resolution came before the complaint. Support queries dropped. Ratings improved. But more importantly, customers who saw the platform communicate proactively — before they had to chase — trusted it more. That trust is a retention asset no loyalty program can replicate."},{"type":"heading","text":"Retention is a System, Not a Feature"},{"type":"bullets","items":["Routines = engagement feature","Loyalty = retention feature","Referrals = growth feature","Proactive CX = ops feature"]},{"type":"text","text":"But in reality, they worked because they reinforced each other. Delight pulled users in. Knowledge and community made them stay longer. Access made leaving costly. Context earned trust when it mattered most.\n\nThat's the system."}]}},{"id":"games","icon":"🐱","thumbnail":"images/thumbnails/labubu.png","title":"Labubu Gem Frenzy","description":"A browser-based arcade game built for fun and to see how fast I could ship something playable.","category":"experiments","tags":["AI","Arcade","Game"],"linkType":"url","url":"https://avani247.github.io/labubu-gem-frenzy/","l2":{"coverImage":"","blocks":[]}},{"id":"resume","icon":"📊","thumbnail":"images/thumbnails/video-resume.png","title":"Video Resume","description":"Built a video-first résumé using Nano Banana, Kling 1.0 - because a PDF felt too quiet.","category":"experiments","tags":["AI Video","Creative"],"linkType":"url","url":"https://www.linkedin.com/feed/update/urn:li:activity:7371069445982760960/","l2":{"coverImage":"","blocks":[]}},{"id":"branding","icon":"📊","thumbnail":"images/thumbnails/branding.png","title":"Visual strategy","description":"Enhance brand identify, visual strategy with creative logos, marketing assets, brand guidelines.","category":"clients","tags":["branding","UI","UX"],"linkType":"l2","url":"","l2":{"coverImage":"images/covers/branding.png","blocks":[{"type":"heading","text":"Heritage Satikva Resorts"},{"type":"text","text":"Heritage Satikva is a resort chain nestled near Manali. They wanted a well-defined visual strategy for this resort which involved - building their logo and brand book that would eventually shape the personality of the resort.The envisioned logo was expected to radiate local heritage and establish a profound connection with nature."},{"type":"pdf","src":"files/Satikva.pdf","label":"Satikva Visual Proposal | Logo | Branding"},{"type":"heading","text":"Whisk Bakery"},{"type":"text","text":"I got this project from a friend's sister who was all set to open her bakery in a beautiful place near Bandra, Mumbai. I loved doing this project because there was no brief.  She wanted me to surprise her with my imagination, and so I did."},{"type":"pdf","src":"files/Whisk-1.pdf","label":"Design 1: Passion. Warmth. Love."},{"type":"pdf","src":"files/Whisk-2.pdf","label":"Design 2: Dedication. Expertise. Passion."},{"type":"heading","text":"La Montessori Schools, Manali"},{"type":"text","text":"LMS is a chain of schools established in Himachal Pradesh, India. The brief was simple: In line with changing times, they aimed to have their logo mirror this evolution, with a focus on placing students at the heart of their philosophy."},{"type":"pdf","src":"files/LMS-Brandbook.pdf","label":"LMS | Logo | Branding"},{"type":"heading","text":"BTS (Behind the scenes) : The process"},{"type":"image-slider","images":["images/carousels/carousel-1.png","images/carousels/carousel-2.png","images/carousels/carousel-3.png","images/carousels/carousel-4.png","images/carousels/carousel-5.png","images/carousels/carousel-6.png"]}]}},{"id":"Agents","icon":"📊","thumbnail":"images/thumbnails/gpt-agent.png","title":"Co-pilot Agents","description":"PRD Copilot, AI to human text convertor - agents that help you in your day-to-day life.","category":"experiments","tags":["GPT","Agent"],"linkType":"l2","url":"","l2":{"coverImage":"images/covers/agents.png","blocks":[{"type":"heading","text":"PRD Co-pilot"},{"type":"text","text":"If you know the solution before you define the problem, you aren't writing a PRD. You're writing a story. So I built my personal PRD Copilot.\n It’s not just a template filler. It acts as both a critic for your drafts and a brainstorming partner that forces you to think problem-first and build from scratch. It works in 3 modes -\n\n"},{"type":"bullets","items":["1. 𝗕𝘂𝗶𝗹𝗱 𝗳𝗿𝗼𝗺 𝘀𝗰𝗿𝗮𝘁𝗰𝗵: Start with a raw idea. It asks the clarifying questions you 𝘴𝘩𝘰𝘶𝘭𝘥 be asking yourself, nudging you to validate the 'why' before the 'what'.","2. 𝗦𝘁𝗿𝗲𝘀𝘀-𝘁𝗲𝘀𝘁 𝗲𝘅𝗶𝘀𝘁𝗶𝗻𝗴 𝗱𝗼𝗰𝘀: Drop in a half-baked doc, brain dump, or 'final' PRD. It critiques it through multiple lenses: Is the problem actually clear? Would engineering & design buy into this? Are you solving a user need, or just shipping activity?","3. 𝗣𝗿𝗼𝗯𝗹𝗲𝗺-𝗦𝘁𝗮𝘁𝗲𝗺𝗲𝗻𝘁 𝗠𝗼𝗱𝗲: Throw in a vague, uncomfortable problem. It helps you shape a feature idea grounded in that problem - stripping away your solution bias."]},{"type":"heading","text":"Why I built this 👇"},{"type":"text","text":"Because I wanted someone who would pressure-test my thinking and help me drive clarity - ensuring my features don't fail in execution. If you’re a PM who wants lesser fluff and more conviction in your PRDs - give it a try."},{"type":"linkedin","url":"https://chatgpt.com/g/g-695fdfa1ff58819181ae328ba791fb76-product-requirement-document-prd-copilot","title":"PRD Copilot — Try it on ChatGPT","excerpt":"Start with a raw idea or stress-test an existing doc. Problem-first, conviction-led PRDs.","thumbnail":""},{"type":"heading","text":"\n\nDe-AI | AI TextHumanizer"},{"type":"text","text":"How the tables have turned. In just two years, we've gone from using AI to improve content to trying to hide the over-AI-fication of it. So, here’s a request to all of you reading this - Just drop your AI slop into the customGPT I built, and it will humanize the content for you 🙂"},{"type":"heading","text":"The 'Is this AI?' Checklist:"},{"type":"bullets","items":["The random em dash to complete a sentence—like this","The 'It's not just X, it's Y' parallel structure, used repeatedly","Arbitrary 'Groups of 3' or 'Top 5' lists for everything","Lists where... every... single... bullet... starts with an emoji 🤖","An overabundance of filler words: innovative, elevate, delve, robust","Meaningless, empty sentences that add length but not value","Analogies and similes that 𝘢𝘭𝘮𝘰𝘴𝘵 make sense... but don't"]},{"type":"linkedin","url":"https://chatgpt.com/g/g-6951fea9ae6c8191a218616fc6afa5c9-de-ai-ai-text-humanizer","title":"De-AI Text Humanizer — Try it on ChatGPT","excerpt":"Drop your AI slop in. Get human writing out. Removes the em dashes, the parallel structures, the robotic filler.","thumbnail":""}]}}],"obsessions":[{"id":"roles-rewritten","icon":"🧠","thumbnail":"images/thumbnails/web.png","title":"Roles Rewritten with AI: 2026","description":"Exploring how core roles are being unbundled, automated, or entirely redefined by Gen AI. Not as a trend, but as a shift in what actually creates leverage. You can read all my articles on Linkedin.","tags":["AI","Product"],"linkType":"url","url":"https://www.linkedin.com/in/avanishitole/"},{"id":"decision-engine","icon":"✏️","thumbnail":"images/thumbnails/decision-engine.png","title":"Personal Decision Engine","description":"A system that automates day-to-day recurring, low-stakes decisions like ordering grocery, automated messages on birthdays/anniversaries, scraping the web for best AI-content.","tags":["Agentic AI","Multi-agentic systems","Assistant"],"linkType":"","url":""},{"id":"fluent","icon":"🌐","thumbnail":"images/thumbnails/fluent.png","title":"Fluent: Real-time feedback engine","description":"Analyzes live speech to guide, prompt, and evaluate delivery in real time. Simulates a coaching loop — topic → conversation → feedback — without human intervention.","tags":["Web","Experiment"],"linkType":"url","url":"https://ai.studio/apps/drive/10xFUS23IJjZ5GvrGaimCGh6YQeYSe350?fullscreenApplet=true"}],"writing":[{"id":"prompt-tax","tags":"Prompting · Vibe-coding","title":"The hidden prompt tax","excerpt":"Exploring how the product manager role evolves as AI tools take over the documentation layer.","url":"","linkType":"l2","l2":{"blocks":[{"type":"text","text":"Everytime you use an LLM for extended work - research, building applications, automations - there's a cost that builds up. I've started calling it -"},{"type":"heading","text":"The prompt tax"},{"type":"text","text":"It has 2 parts-"},{"type":"heading","text":"Rework"},{"type":"text","text":"In Stack Overflow's survey of over 90,000 developers, 66% said the most common frustration with AI assistants is code that is 'almost right, but not quite', and 45% reported that debugging AI-generated code takes more time than it should.\n\nThis maps to something I experienced while building a browser game a few months ago. The AI scaffolded the entire structure — game loop, logic, rendering — in under an hour. I felt like I was flying. Then I hit a subtle rendering bug. Something slightly off that I couldn't cleanly articulate. Three hours later I was still in it, debugging code I hadn't written and didn't fully own mentally. The last 10% cost more than the first 90%.\nThe 2nd problem is even worse. It's called-"},{"type":"heading","text":"Context Rot"},{"type":"text","text":"and it means the longer your session goes, the dumber your AI gets.\n Context rot is the measurable degradation in LLM output quality that happens as input context grows longer. Chroma's 2025 research tested 18 frontier models and found that every single one gets worse as input length increases. Not some. Not most. All of them.\n\n The critical detail: a 1M-token window still rots at 50K tokens. A larger context window just gives you more room to fill with irrelevant tokens.\n The NoLiMa benchmark showed that at 32K tokens, 11 out of 12 tested models dropped below 50% of their performance in short contexts.\n\nhink about what that means in practice. You start a session — the AI is sharp. Forty minutes in, you've gone back and forth, pasted context, debugged a few things and bamm! the LLM is repeating itself, giving sub-par solutions and what not. \n\nResearch has found that the U-shaped attention pattern — where the model favors tokens at the beginning and end — only persists when the context is less than 50% full. Beyond that, the model shifts to favoring recent tokens over earlier ones, systematically."},{"type":"images","srcs":"images/screenshots/attention-pattern.png"},{"type":"heading","text":"Why this compounds"},{"type":"text","text":"These two costs don’t just coexist. They feed each other. \n\n You hit a rough patch → you re-prompt → you add more context.\n\n More context → lower quality → worse outputs.\n\n Worse outputs → more iterations. \n\n You’re stuck in a loop, and there’s no clear signal that the system is degrading."},{"type":"heading","text":"What actually works"},{"type":"heading","text":"Compress aggressively"},{"type":"text","text":"Most chat interfaces now let you summarise or compact a conversation mid-session — collapsing the accumulated back-and-forth into a tight, high-signal summary before continuing. This isn't the same as starting fresh. It preserves the useful decisions while stripping the noise that's actively degrading performance. The habit to build: whenever a session starts feeling sluggish or the outputs start getting vague, stop and compress before your next prompt, not after ten more failed iterations."},{"type":"heading","text":"Multi-agent architecture"},{"type":"text","text":"Instead of one AI instance carrying an entire task from brief to output — accumulating context the whole way — you break the work across specialised agents, each with a clean, scoped context window. One agent for research, one for drafting, one for critique. Each starts fresh. Each stays sharp for its specific job. For coding agents in particular, context rot is the primary failure mode — not model capability, not reasoning ability.\n\n\n The tool isn't the problem. Running a single bloated context thread from start to finish is. Bigger context windows didn't solve this — they just made the decay slower and harder to notice. The teams getting real leverage from AI aren't prompting harder. They're treating context like a resource to be managed, not a bin to be filled."}]}},{"id":"linkedin","tags":"AI · Tech · Projects","title":"Check out my Linkedin","excerpt":"I am more active on Linkedin. I keep sharing my thoughts, opinions, and small projects with the world. Let's connect!","url":"https://www.linkedin.com/in/avanishitole/"}]};
+    (function() {
+        const inner = document.getElementById('l2-inner');
+
+        // Look up item — search writing array first if section=writing, else projects
+        var item;
+        if (section === 'writing') {
+          item = (data.writing || []).find(function(w) { return w.id === id; });
+        }
+        if (!item) {
+          item = (data.projects || []).find(function(p) { return p.id === id; });
+        }
+
+        if (!item) {
+          inner.innerHTML = '<p class="l2-empty">Project not found.</p>';
+          return;
+        }
+
+        document.title = item.title + ' — Avani Shitole';
+
+        // Blocks may be at item.l2.blocks (projects) or item.l2.blocks / item.blocks (writing)
+        var l2 = item.l2 || {};
+        var blocks = (l2.blocks && l2.blocks.length) ? l2.blocks
+                   : (item.blocks && item.blocks.length) ? item.blocks
+                   : [];
+
+        var coverImage = l2.coverImage || item.coverImage || '';
+        var tags;
+        if (Array.isArray(item.tags)) {
+          tags = item.tags.map(function(t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+        } else if (item.tags && typeof item.tags === 'string') {
+          tags = '<span class="tag">' + esc(item.tags) + '</span>';
+        } else {
+          tags = '';
+        }
+
+        // Cover image or none (writing articles don't need a placeholder)
+        var cover = coverImage
+          ? '<img class="l2-cover" src="' + esc(coverImage) + '" alt="' + esc(item.title) + ' cover">'
+          : (section !== 'writing' ? '<div class="l2-cover-placeholder">Cover image coming soon</div>' : '');
+
+        var blocksHtml = blocks.length ? blocks.map(renderBlock).join('') : '';
+
+        inner.innerHTML =
+          '<div class="l2-header">' +
+            '<h1 class="l2-title">' + esc(item.title) + '</h1>' +
+            (tags ? '<div class="l2-tags">' + tags + '</div>' : '') +
+          '</div>' +
+          cover +
+          '<div class="l2-body">' + blocksHtml + '</div>';
+    })();
+  </script>
+
+</body>
+</html>
