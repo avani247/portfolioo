@@ -1,0 +1,22 @@
+{
+  "name": "Avani Shitole — Product Manager",
+  "short_name": "Avani Shitole",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e8edf5",
+  "theme_color": "#4361ee",
+  "description": "Portfolio of Avani Shitole — AI, Product, Design.",
+  "icons": [
+    {
+      "src": "/images/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "name": "Avani Shitole",
+      "url": "https://avanishitole.com/",
+      "jobTitle": "Product Manager",
+      "knowsAbout": ["AI", "Product", "Design", "User Behavior", "Gen AI"],
+      "sameAs": [
+        "https://www.linkedin.com/in/avanishitole/",
+        "https://github.com/avani247"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "Avani Shitole — Portfolio",
+      "url": "https://avanishitole.com/",
+      "inLanguage": "en",
+      "publisher": {
+        "@type": "Person",
+        "name": "Avani Shitole"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Generative AI to reduce cost to serve",
+      "url": "https://avanishitole.com/project.html?id=genai",
+      "author": {
+        "@type": "Person",
+        "name": "Avani Shitole"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "How to make a customer stay?",
+      "url": "https://avanishitole.com/project.html?id=retention",
+      "author": {
+        "@type": "Person",
+        "name": "Avani Shitole"
+      }
+    },
+    {
+      "@type": "Article",
+      "headline": "The hidden prompt tax",
+      "url": "https://avanishitole.com/project.html?id=prompt-tax&section=writing",
+      "author": {
+        "@type": "Person",
+        "name": "Avani Shitole"
+      }
+    }
+  ]
+}
