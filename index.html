@@ -21,6 +21,7 @@
   </script>
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="shortcut icon" href="images/favicon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="./FaceTracker.css">
   <link rel="stylesheet" href="./portfolio.css">
 </head>
@@ -211,9 +212,8 @@
         const writingList = document.getElementById('writing-list');
         (data.writing || []).forEach(w => writingList.appendChild(buildWritingCard(w)));
 
-        // Auto-focus first card in shipped grid
-        const firstCard = shippedGrid.querySelector('.card');
-        if (firstCard) firstCard.focus();
+        // Do not auto-focus cards on load: focusing below-the-fold content can
+        // force the browser to scroll to the "Shipped" section on initial paint.
 
         // Filter tabs
         const tabs = document.querySelectorAll('.filter-tab');
@@ -259,7 +259,8 @@
 
       if (next >= 0 && next < visible.length) {
         e.preventDefault();
-        visible[next].focus();
+        visible[next].focus({ preventScroll: true });
+        visible[next].scrollIntoView({ block: 'nearest', inline: 'nearest' });
       }
     });
   </script>

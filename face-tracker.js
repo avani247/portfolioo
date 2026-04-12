@@ -44,7 +44,15 @@ function initializeFaceTracker(container) {
     container.appendChild(debugEl);
   }
 
-  function setFromClient(clientX, clientY) {
+  let lastFilename = '';
+  let rafId = null;
+  let latestClientX = null;
+  let latestClientY = null;
+
+  function applyFrame(clientX, clientY) {
+    rafId = null;
+    if (clientX == null || clientY == null) return;
+
     const rect = container.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -57,31 +65,42 @@ function initializeFaceTracker(container) {
 
     const px = quantizeToGrid(clampedX);
     const py = quantizeToGrid(clampedY);
-
     const filename = gridToFilename(px, py);
-    const imagePath = `${basePath}${filename}`;
-    img.src = imagePath;
+
+    if (filename !== lastFilename) {
+      img.src = `${basePath}${filename}`;
+      lastFilename = filename;
+    }
     updateDebug(debugEl, clientX - rect.left, clientY - rect.top, filename);
   }
 
+  function scheduleFrame(clientX, clientY) {
+    latestClientX = clientX;
+    latestClientY = clientY;
+    if (rafId !== null) return;
+    rafId = window.requestAnimationFrame(() => {
+      applyFrame(latestClientX, latestClientY);
+    });
+  }
+
   function handleMouseMove(e) {
-    setFromClient(e.clientX, e.clientY);
+    scheduleFrame(e.clientX, e.clientY);
   }
 
   function handleTouchMove(e) {
     if (e.touches && e.touches.length > 0) {
       const t = e.touches[0];
-      setFromClient(t.clientX, t.clientY);
+      scheduleFrame(t.clientX, t.clientY);
     }
   }
 
   // Track pointer anywhere on the page
-  window.addEventListener('mousemove', handleMouseMove);
+  window.addEventListener('mousemove', handleMouseMove, { passive: true });
   window.addEventListener('touchmove', handleTouchMove, { passive: true });
 
   // Initialize at center
   const rect = container.getBoundingClientRect();
-  setFromClient(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  scheduleFrame(rect.left + rect.width / 2, rect.top + rect.height / 2);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
